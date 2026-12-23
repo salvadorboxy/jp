@@ -1100,13 +1100,13 @@ style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background
 </div>
 <span id="admin-test-mode-badge" style="font-size:10.5px; font-weight:800; color:#475569;">대기 중 (파티일자·종결 잠금 강제해제 테스트)</span>
 </div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed #fde68a;">
-<span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준횟수:</span>
-<input type="number" id="admin-rising-threshold-input" min="1" max="50" value="2"
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:#fffbeb; border:1px solid #fcd34d;">
+<span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준 (스피커 참여 · 서버연동):</span>
+<input type="number" id="admin-rising-threshold-input" min="1" max="365" value="2"
 style="width:64px; padding:4px 6px; border-radius:6px; border:1px solid #f59e0b; font-size:12px; font-weight:800; text-align:center; background:#ffffff;" />
-<span style="font-size:11px; color:#78350f; font-weight:700;">회 이상 출석 시 선택메뉴 노출</span>
+<span style="font-size:11px; color:#78350f; font-weight:700;">회 이상 (모든 노래 적용)</span>
 <button type="button" onclick="saveAdminRisingStarThreshold()"
-style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">저장</button>
+style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">💾 저장·서버반영</button>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
 <div style="font-size:0.84em; font-weight:800; color:#0f172a;">
@@ -1182,14 +1182,14 @@ style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px 
 ＋ 고정멤버 추가 (Add)
 </button>
 </div>
-<!-- Auto-Promotion Threshold Days Setting (Admin) -->
+<!-- Auto-Promotion Threshold Speaker Count Setting (Admin, Server Synced) -->
 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:#fefce8; border:1px solid #fde047;">
-<span style="font-size:11.5px; font-weight:800; color:#854d0e; white-space:nowrap;">🏅 정규멤버 승급 기준일 (Auto-Promote Days):</span>
+<span style="font-size:11.5px; font-weight:800; color:#854d0e; white-space:nowrap;">🏅 정규멤버 기준 (스피커 참여 · 서버연동):</span>
 <input type="number" id="live-promotion-days-input" min="1" max="365" value="30"
-style="width:70px; padding:4px 8px; border-radius:8px; border:1px solid #eab308; font-size:13px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
-<span style="font-size:11.5px; font-weight:700; color:#713f12;">일 이상 (days+)</span>
+style="width:66px; padding:4px 8px; border-radius:8px; border:1px solid #eab308; font-size:13px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
+<span style="font-size:11.5px; font-weight:700; color:#713f12;">회 이상 (모든 노래 적용)</span>
 <button type="button" onclick="saveAdminPromotionDays()" style="background:#ca8a04; color:#fff; border:none; border-radius:8px; padding:5px 11px; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-💾 기준일 저장 (Save)
+💾 저장·서버반영
 </button>
 </div>
 <!-- Promote Non-Regular (Guest) Member to Regular (Fixed) Member -->
@@ -1209,7 +1209,7 @@ style="width:70px; padding:4px 8px; border-radius:8px; border:1px solid #eab308;
 <div id="live-attendance-lock-banner" style="display:none; background:#fff1f2; border:1px solid #fda4af; color:#9f1239; border-radius:8px; padding:8px 10px; font-size:0.82em; font-weight:700; margin-bottom:9px; line-height:1.45;"></div>
 <!-- Auto-Promotion Rule & Celebration Banner -->
 <div id="live-promotion-notice" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:700; margin-bottom:8px; line-height:1.4;">
-🏅 비정규멤버 출석 <strong>30일</strong> 이상 달성 시 정규멤버(고정멤버)로 자동 승급됩니다. (Auto-promotion at 30+ attendance days)
+🏅 스피커 참여 <strong>30회</strong> 이상 달성 시 정규멤버 자동 승급 · ✨ 라이징 스타 기준 <strong>2회</strong> (Speaker count · Server synced)
 </div>
 <div id="live-promotion-alert" style="display:none; background:#fefce8; border:1px solid #facc15; color:#854d0e; border-radius:8px; padding:8px 10px; font-size:12px; font-weight:800; margin-bottom:8px; line-height:1.45;"></div>
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
@@ -4588,15 +4588,15 @@ const LIVE_SONG_NO = "001";
 const LIVE_SONG_KEY = "JP_001_2026-12-27";
 const LIVE_STORAGE_SCOPE = (LIVE_SONG_LANG === "KR" && LIVE_SONG_SEASON === 1) ? LIVE_SONG_NO : (LIVE_SONG_LANG + "_S" + LIVE_SONG_SEASON + "_" + LIVE_SONG_NO);
 const LIVE_HOST_LOWER = "salvador";
-const LIVE_ATT_HISTORY_EMBEDDED = [{"id":"song_1797581593523_ad2ya","season":1,"songNo":"001","songKey":"JP_001_2026-12-27","date":"2026-12-27","attendees":[]}];
+const LIVE_ATT_HISTORY_EMBEDDED = [{"id":"song_1797581593523_ad2ya","season":1,"songNo":"001","songKey":"JP_001_2026-12-27","date":"2026-12-27","attendees":[],"listenerAttendees":[]}];
 let liveAttHistory = LIVE_ATT_HISTORY_EMBEDDED.slice();
 let liveHistorySyncedFromSheet = false;
 const LIVE_MEMBERS_META = [];
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "あのひに";
-const LIVE_ADMIN_PW_SALT = "sal_001_7064rqrq";
-const LIVE_ADMIN_PW_HASH = "4d8161bde0d78e60b22c0df026c9ad0bd962866da56a186d20cddef018584ed4";
+const LIVE_ADMIN_PW_SALT = "sal_001_ntaxzevy";
+const LIVE_ADMIN_PW_HASH = "6f23468aa0e4903890a3f5b2e610018b91b0015adaa36b865f65a7abefad48c2";
 function _liveSha256Hex(str) {
 const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
 let msg;
@@ -4638,6 +4638,7 @@ h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
 return [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8, "0")).join("");
 }
 let livePromotionDays = 30;
+const LIVE_EMBEDDED_RISING_MIN = 2;
 const LIVE_ATT_START_NO = 1;
 const LIVE_ATT_EXCLUDE_ZERO = true;
 let liveFixedMembers = [];
@@ -4694,7 +4695,7 @@ practiceNotes: JSON.parse(JSON.stringify(livePracticeNotes || {}))
 };
 liveAdminTestMode = true;
 updateAdminTestModeUI();
-renderLivePartyStatusUI();
+renderPartyStatusUI();
 renderLiveAttendanceUI();
 renderAllPresenterSelects();
 renderAllPracticeNoteInputs();
@@ -4715,15 +4716,21 @@ livePracticeNotes = JSON.parse(JSON.stringify(snap.practiceNotes || {}));
 liveAdminTestMode = false;
 liveAdminTestSnapshot = null;
 updateAdminTestModeUI();
-renderLivePartyStatusUI();
+renderPartyStatusUI();
 renderLiveAttendanceUI();
 renderAllPresenterSelects();
 renderAllPracticeNoteInputs();
 setLiveBadge('↺ 테스트 전 상태 복원 완료', true);
 }
-function isPresenterLocked() {
+function isLineInteractiveLocked() {
 if (liveAdminTestMode) return false;
-return livePartyStatus === 'closed' && !isAdminPanelOpen();
+return livePartyStatus !== 'ongoing';
+}
+function isPresenterLocked() {
+return isLineInteractiveLocked();
+}
+function isPracticeNoteLocked() {
+return isLineInteractiveLocked();
 }
 function safeGetLocal(key) {
 try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -4854,6 +4861,9 @@ btn.classList.toggle('att-locked-control', lockInfo.locked);
 });
 if (typeof renderAllPresenterSelects === 'function') {
 renderAllPresenterSelects();
+}
+if (typeof renderAllPracticeNoteInputs === 'function') {
+renderAllPracticeNoteInputs();
 }
 }
 const LIVE_YT_MAIN_URL = "https://youtu.be/biksSs4BxHU?si=iZkUDdAZb_yW5HPz";
@@ -5050,35 +5060,44 @@ renderAdminFixedMembersList();
 syncFixedMembersToSheet(null);
 }
 function updateLivePromotionNoticeUI() {
+const risVal = (typeof liveRisingStarThreshold !== 'undefined') ? Math.max(1, parseInt(liveRisingStarThreshold, 10) || 2) : LIVE_EMBEDDED_RISING_MIN;
 const notice = document.getElementById('live-promotion-notice');
 if (notice) {
-notice.innerHTML = '🏅 비정규멤버 출석 <strong>' + livePromotionDays + '일</strong> 이상 달성 시 정규멤버(고정멤버)로 자동 승급됩니다. (Auto-promotion at ' + livePromotionDays + '+ attendance days)';
+notice.innerHTML = '🏅 스피커 참여 <strong>' + livePromotionDays + '회</strong> 이상 달성 시 정규멤버 자동 승급 · ✨ 라이징 스타 기준 <strong>' + risVal + '회</strong> (Speaker count · Server synced)';
 }
 const inp = document.getElementById('live-promotion-days-input');
-if (inp) inp.value = livePromotionDays;
+if (inp && document.activeElement !== inp) inp.value = livePromotionDays;
+const risInp = document.getElementById('admin-rising-threshold-input');
+if (risInp && document.activeElement !== risInp) risInp.value = risVal;
 }
 function countMemberAttendedDaysInHtml(memberName) {
 const targetLower = String(memberName || '').trim().toLowerCase();
 if (!targetLower) return 0;
-const curAttNames = liveAttendees.map(a => String((a && a.name) || '').trim()).filter(Boolean);
+const curSpeakerNames = liveAttendees
+.map(a => String((a && a.name) || '').trim())
+.filter(nm => nm && !isListenerZoneMember(nm));
 const dateSet = new Set();
 let foundCurrent = false;
 liveAttHistory.forEach((s, idx) => {
 const isCur = s.id === LIVE_SONG_ID;
 if (isCur) foundCurrent = true;
-const list = isCur ? curAttNames : (s.attendees || []);
+if (!isCur) {
+const histListeners = new Set((s.listenerAttendees || []).map(x => String(x || '').trim().toLowerCase()));
+if (histListeners.has(targetLower)) return;
+}
+const list = isCur ? curSpeakerNames : (s.attendees || []);
 const dateKey = isCur ? (liveSongDate || ('song_' + LIVE_SONG_ID)) : ((s.date && String(s.date).trim()) ? String(s.date).trim() : ('song_' + (s.id || idx)));
 if (list.some(a => String(a || '').trim().toLowerCase() === targetLower)) {
 dateSet.add(dateKey);
 }
 });
-if (!foundCurrent && curAttNames.some(a => a.toLowerCase() === targetLower)) {
+if (!foundCurrent && curSpeakerNames.some(a => a.toLowerCase() === targetLower)) {
 dateSet.add(liveSongDate || ('song_' + LIVE_SONG_ID));
 }
 return dateSet.size;
 }
 function checkAndAutoPromoteGuestsInHtml(announce) {
-const threshold = Math.max(1, parseInt(livePromotionDays, 10) || 30);
+const threshold = Math.max(1, parseInt(livePromotionDays, 10) || 2);
 const fixedLower = new Set(liveFixedMembers.map(n => String(n || '').trim().toLowerCase()));
 const candidates = [];
 const seenLower = new Set();
@@ -5134,9 +5153,9 @@ return promotedList;
 }
 async function saveAdminPromotionDays() {
 const inp = document.getElementById('live-promotion-days-input');
-const val = parseInt(inp ? inp.value : '30', 10);
+const val = parseInt(inp ? inp.value : '2', 10);
 if (isNaN(val) || val < 1 || val > 365) {
-alert('승급 기준일은 1~365 사이의 숫자로 입력해 주세요.\nPlease enter a number between 1 and 365.');
+alert('정규멤버 기준 스피커 참여 횟수는 1~365 사이의 숫자로 입력해 주세요.\nPlease enter a number between 1 and 365.');
 return;
 }
 livePromotionDays = val;
@@ -5144,30 +5163,32 @@ safeSetLocal('salvador_promotion_days_global', String(livePromotionDays));
 updateLivePromotionNoticeUI();
 const promoted = checkAndAutoPromoteGuestsInHtml(true);
 if (!LIVE_GSHEET_URL) {
-setLiveBadge('승급 기준일 로컬 저장됨 (' + livePromotionDays + '일)', false);
+setLiveBadge('정규멤버 기준 로컬 저장됨 (' + livePromotionDays + '회)', false);
 } else {
-setLiveBadge('승급 기준일 시트 저장 중...', false);
+setLiveBadge('정규멤버 기준 서버 저장 중...', false);
 try {
 await fetch(LIVE_GSHEET_URL, {
 method: 'POST',
 mode: 'no-cors',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify({
-action: 'updatePromotionDays',
+action: 'updateStudioThresholds',
+scope: 'song',
 songNo: LIVE_SONG_NO,
 songKey: LIVE_SONG_KEY,
+songRegularMinCount: livePromotionDays,
 promotionDays: livePromotionDays
 })
 });
-setLiveBadge('승급 기준일 시트 저장 ✓ (' + livePromotionDays + '일)', false);
+setLiveBadge('정규멤버 기준 서버 반영 ✓ (' + livePromotionDays + '회)', false);
 } catch (e) {
-setLiveBadge('승급 기준일 시트 저장 오류', true);
+setLiveBadge('정규멤버 기준 서버 저장 오류', true);
 }
 }
 if (promoted.length > 0) {
-alert('정규멤버 승급 기준일이 ' + livePromotionDays + '일로 저장되었으며, ' + promoted.map(p => p.name).join(', ') + ' 멤버가 정규멤버로 자동 승급되었습니다!');
+alert('노래 Studio 정규멤버 기준(스피커 ' + livePromotionDays + '회)이 서버에 저장되었으며, ' + promoted.map(p => p.name).join(', ') + ' 멤버가 정규멤버로 자동 승급되었습니다!');
 } else {
-alert('정규멤버 자동 승급 기준일이 ' + livePromotionDays + '일로 저장되었습니다!\nAuto-promotion threshold saved: ' + livePromotionDays + ' days.');
+alert('노래 Studio 정규멤버 기준이 스피커 참여 ' + livePromotionDays + '회로 서버에 저장되었습니다! (모든 노래 자동 적용)\nSong Studio Regular threshold saved to server: ' + livePromotionDays + ' sessions.');
 }
 }
 function openAdminStatusEdit() {
@@ -5184,6 +5205,8 @@ if (sel) sel.value = livePartyStatus;
 if (dateInput) dateInput.value = liveSongDate || '';
 const promoInp = document.getElementById('live-promotion-days-input');
 if (promoInp) promoInp.value = livePromotionDays;
+const risInpOpen = document.getElementById('admin-rising-threshold-input');
+if (risInpOpen && typeof liveRisingStarThreshold !== 'undefined') risInpOpen.value = liveRisingStarThreshold;
 renderAdminFixedMembersList();
 renderAdminForceAttendanceUI();
 if (panel) panel.style.display = 'block';
@@ -5394,20 +5417,48 @@ earliest = normalizeLiveDateYYYYMMDD(liveSongDate);
 }
 return earliest || '-';
 }
-const LIVE_RISING_THRESHOLD_KEY = 'salvador_rising_star_min_' + LIVE_SONG_LANG;
+const LIVE_RISING_THRESHOLD_KEY = 'salvador_song_rising_star_min_global';
 let liveRisingStarThreshold = (() => {
 try {
-const v = parseInt(localStorage.getItem(LIVE_RISING_THRESHOLD_KEY) || '2', 10);
-return (!isNaN(v) && v >= 1) ? v : 2;
-} catch (_) { return 2; }
+const v = parseInt(localStorage.getItem(LIVE_RISING_THRESHOLD_KEY) || '', 10);
+return (!isNaN(v) && v >= 1 && v <= 365) ? v : LIVE_EMBEDDED_RISING_MIN;
+} catch (_) { return LIVE_EMBEDDED_RISING_MIN; }
 })();
-function saveAdminRisingStarThreshold() {
+async function saveAdminRisingStarThreshold() {
 const inp = document.getElementById('admin-rising-threshold-input');
-const val = Math.max(1, Math.min(50, parseInt((inp && inp.value) || '2', 10) || 2));
+const val = parseInt((inp && inp.value) || '2', 10);
+if (isNaN(val) || val < 1 || val > 365) {
+alert('라이징 스타 기준 스피커 참여 횟수는 1~365 사이의 숫자로 입력해 주세요.');
+return;
+}
 liveRisingStarThreshold = val;
 if (inp) inp.value = String(val);
-try { localStorage.setItem(LIVE_RISING_THRESHOLD_KEY, String(val)); } catch (_) {}
+safeSetLocal(LIVE_RISING_THRESHOLD_KEY, String(val));
+updateLivePromotionNoticeUI();
 renderLiveAttendanceUI();
+if (!LIVE_GSHEET_URL) {
+setLiveBadge('라이징 스타 기준 로컬 저장됨 (' + val + '회)', false);
+} else {
+setLiveBadge('라이징 스타 기준 서버 저장 중...', false);
+try {
+await fetch(LIVE_GSHEET_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({
+action: 'updateStudioThresholds',
+scope: 'song',
+songNo: LIVE_SONG_NO,
+songKey: LIVE_SONG_KEY,
+songRisingStarMinCount: val
+})
+});
+setLiveBadge('라이징 스타 기준 서버 반영 ✓ (' + val + '회)', false);
+} catch (e) {
+setLiveBadge('라이징 스타 기준 서버 저장 오류', true);
+}
+}
+alert('노래 Studio 라이징 스타 기준이 스피커 참여 ' + val + '회로 서버에 저장되었습니다! (모든 노래 자동 적용)');
 }
 function getRisingStarCandidatesInHtml() {
 const threshold = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
@@ -5520,7 +5571,7 @@ if (headerCntEl) headerCntEl.textContent = liveAttendees.length;
 const speakerAttendees = liveAttendees.filter(a => !isListenerZoneMember(a && a.name));
 const regularSpeakerAtt = speakerAttendees.filter(a => a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name));
 const nonRegularSpeakerAtt = speakerAttendees.filter(a => !(a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name)));
-const risingMin = Math.max(2, parseInt(liveRisingStarThreshold || 2, 10) || 2);
+const risingMin = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
 const risingSpeakerAtt = nonRegularSpeakerAtt.filter(a => countMemberAttendedDaysInHtml(a.name) >= risingMin);
 const newSpeakerAtt = nonRegularSpeakerAtt.filter(a => countMemberAttendedDaysInHtml(a.name) < risingMin);
 const renderSpeakerChip = (a, tier) => {
@@ -5934,10 +5985,22 @@ liveAttendanceClosed = data.meta.attendanceClosed;
 safeSetLocal('salvador_att_closed_' + LIVE_SONG_NO, liveAttendanceClosed ? '1' : '0');
 }
 }
-if (data && data.promotionDays && parseInt(data.promotionDays, 10) >= 1) {
-livePromotionDays = parseInt(data.promotionDays, 10);
+if (data) {
+const srvTh = (data.studioThresholds && typeof data.studioThresholds === 'object') ? data.studioThresholds : {};
+const srvReg = parseInt(srvTh.songRegularMinCount !== undefined ? srvTh.songRegularMinCount : data.promotionDays, 10);
+const srvRis = parseInt(srvTh.songRisingStarMinCount !== undefined ? srvTh.songRisingStarMinCount : data.songRisingStarMinCount, 10);
+let thUpdated = false;
+if (!isNaN(srvReg) && srvReg >= 1 && srvReg <= 365) {
+livePromotionDays = srvReg;
 safeSetLocal('salvador_promotion_days_global', String(livePromotionDays));
-updateLivePromotionNoticeUI();
+thUpdated = true;
+}
+if (!isNaN(srvRis) && srvRis >= 1 && srvRis <= 365) {
+liveRisingStarThreshold = srvRis;
+safeSetLocal(LIVE_RISING_THRESHOLD_KEY, String(liveRisingStarThreshold));
+thUpdated = true;
+}
+if (thUpdated) updateLivePromotionNoticeUI();
 }
 if (Array.isArray(data.fixedMembers) && data.fixedMembers.length > 0) {
 liveFixedMembers = data.fixedMembers.map(n => String(n || '').trim()).filter(Boolean);
@@ -6095,7 +6158,7 @@ liveAttendees[existingIdx].type = memberType;
 }
 if (!isListener) {
 const totalDays = countMemberAttendedDaysInHtml(finalName);
-const risingMin = Math.max(2, parseInt(liveRisingStarThreshold || 2, 10) || 2);
+const risingMin = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
 const promoDays = Math.max(1, parseInt(livePromotionDays || 30, 10) || 30);
 const promoted = checkAndAutoPromoteGuestsInHtml(true);
 if (LIVE_FIXED_SET.has(finalName) || totalDays >= promoDays) {
@@ -6191,18 +6254,61 @@ return (items || [])
 }
 function renderAllPracticeNoteInputs() {
 refreshPracticeAuthorOptions();
+const locked = isPracticeNoteLocked();
+const testOverride = liveAdminTestMode && livePartyStatus !== 'ongoing';
 document.querySelectorAll('.lyric-practice-input').forEach(inp => {
 const lineNo = String(inp.getAttribute('data-line-no') || '');
 const rawVal = String((livePracticeNotes && livePracticeNotes[lineNo]) || '');
 const items = parsePracticeItemsFromRaw(rawVal);
-const editIdx = (typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
+const editIdx = (!locked && typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
+const bar = inp.closest('.lyric-practice-bar');
+const authSel = bar ? bar.querySelector('.lyric-practice-author') : null;
+const saveBtn = bar ? bar.querySelector('button[onclick*="saveLyricPracticeNoteBtn"]') : null;
+const clearBtn = bar ? bar.querySelector('button[onclick*="clearLyricPracticeNoteBtn"]') : null;
+if (bar) {
+bar.style.background = locked ? '#f1f5f9' : (testOverride ? '#eff6ff' : '#fefce8');
+bar.style.borderColor = locked ? '#cbd5e1' : (testOverride ? '#60a5fa' : '#fde047');
+}
+inp.disabled = locked;
+inp.style.opacity = locked ? '0.6' : '1';
+inp.style.cursor = locked ? 'not-allowed' : 'text';
+inp.style.background = locked ? '#e2e8f0' : '#ffffff';
+inp.placeholder = locked
+? (livePartyStatus === 'before' ? '⏳ 파티중(Ongoing)일 때만 입력 가능' : '🔒 파티종결 — 입력 비활성화')
+: '학습이 필요한 단어나 표현 입력 후 저장 (웹서버 자동 백업)';
+if (authSel) {
+authSel.disabled = locked;
+authSel.style.opacity = locked ? '0.6' : '1';
+authSel.style.cursor = locked ? 'not-allowed' : 'pointer';
+}
+if (saveBtn) {
+saveBtn.disabled = locked;
+saveBtn.style.opacity = locked ? '0.45' : '1';
+saveBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
+saveBtn.textContent = editIdx >= 0 ? '💾 수정 저장' : '＋ 추가·백업';
+}
+if (clearBtn) {
+clearBtn.disabled = locked;
+clearBtn.style.opacity = locked ? '0.35' : '1';
+clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
+}
 const badge = document.querySelector('.lyric-practice-saved-badge[data-line-no="' + lineNo + '"]');
 if (badge) {
-if (editIdx >= 0) badge.textContent = '✏️ 항목 #' + (editIdx + 1) + ' 편집 중';
-else badge.textContent = items.length ? ('☁️ ' + items.length + '개 백업됨 ✓') : '';
+if (locked) {
+const lockTxt = livePartyStatus === 'before' ? '⏳ 파티중 활성화 (Before)' : '🔒 파티종결 (Closed)';
+badge.textContent = items.length ? (lockTxt + ' · ' + items.length + '개 기록') : lockTxt;
+badge.style.color = livePartyStatus === 'before' ? '#0369a1' : '#9f1239';
+} else if (testOverride) {
+badge.textContent = (editIdx >= 0 ? '✏️ 편집 중 · ' : '') + '🧪 테스트 강제활성' + (items.length ? (' (' + items.length + '개)') : '');
+badge.style.color = '#1d4ed8';
+} else if (editIdx >= 0) {
+badge.textContent = '✏️ 항목 #' + (editIdx + 1) + ' 편집 중';
+badge.style.color = '#b45309';
+} else {
+badge.textContent = items.length ? ('☁️ ' + items.length + '개 백업됨 ✓') : '';
+badge.style.color = '#15803d';
 }
-const saveBtn = document.querySelector('.lyric-practice-bar[data-line-no="' + lineNo + '"] button[onclick*="saveLyricPracticeNoteBtn"]');
-if (saveBtn) saveBtn.textContent = editIdx >= 0 ? '💾 수정 저장' : '＋ 추가·백업';
+}
 const histEl = document.querySelector('.lyric-practice-history[data-line-no="' + lineNo + '"]');
 if (histEl) {
 if (items.length) {
@@ -6212,10 +6318,13 @@ const isAdmin = it.author.toLowerCase() === 'salvador';
 const bg = isEditing ? '#fef08a' : (isAdmin ? '#fffbeb' : '#f0f9ff');
 const bd = isEditing ? '#ca8a04' : (isAdmin ? '#f59e0b' : '#7dd3fc');
 const fg = isAdmin ? '#78350f' : '#0c4a6e';
+const actionBtns = locked ? '' : (
+'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="editLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#1d4ed8;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="편집 (Edit)">✏️</button>' +
+'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="deleteLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#dc2626;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="삭제 (Delete)">✕</button>'
+);
 return '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:' + bg + ';border:1px solid ' + bd + ';color:' + fg + ';font-size:11px;font-weight:700;">' +
 '<span>' + (isAdmin ? '👑 ' : '🎤 ') + escLiveHtml(it.author) + ': ' + escLiveHtml(it.text) + '</span>' +
-'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="editLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#1d4ed8;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="편집 (Edit)">✏️</button>' +
-'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="deleteLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#dc2626;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="삭제 (Delete)">✕</button>' +
+actionBtns +
 '</span>';
 }).join('');
 histEl.style.display = 'flex';
@@ -6232,6 +6341,10 @@ printEl.style.display = rawVal ? 'block' : 'none';
 });
 }
 function editLyricPracticeItem(lineNo, idx) {
+if (isPracticeNoteLocked()) {
+alert('파티중(Ongoing)일 때만 학습 단어·표현을 편집할 수 있습니다. (관리자 테스트 강제활성화 시 가능)');
+return;
+}
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
 livePracticeEditIdx[lineNo] = idx;
@@ -6254,6 +6367,7 @@ inp.focus();
 renderAllPracticeNoteInputs();
 }
 function deleteLyricPracticeItem(lineNo, idx) {
+if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 삭제할 수 있습니다.'); return; }
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
 items.splice(idx, 1);
@@ -6287,6 +6401,7 @@ note: String(noteText || '')
 } catch (_) {}
 }
 function saveLyricPracticeNoteBtn(btn) {
+if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 학습 단어·표현을 저장할 수 있습니다. (관리자 테스트 강제활성화 시 가능)'); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
@@ -6310,6 +6425,7 @@ renderAllPracticeNoteInputs();
 postPracticeNoteToSheet(lineNo, combined, author);
 }
 function clearLyricPracticeNoteBtn(btn) {
+if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 삭제할 수 있습니다.'); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 if (typeof livePracticeEditIdx[lineNo] === 'number') {
@@ -6338,7 +6454,7 @@ if (!nm || isListenerZoneMember(nm)) return;
 if (attendedNames.indexOf(nm) < 0) attendedNames.push(nm);
 });
 const locked = isPresenterLocked();
-const adminOverride = (livePartyStatus === 'closed') && isAdminPanelOpen();
+const adminOverride = liveAdminTestMode && (livePartyStatus !== 'ongoing');
 const selects = document.querySelectorAll('.lyric-presenter-select');
 selects.forEach(sel => {
 const lineNo = String(sel.getAttribute('data-line-no') || '');
@@ -6384,14 +6500,12 @@ clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
 const badgeEl = document.querySelector('.presenter-status-badge[data-line-no="' + lineNo + '"]');
 if (badgeEl) {
 if (locked) {
-badgeEl.textContent = '🔒 파티종결 (Closed)';
-badgeEl.style.color = '#9f1239';
+badgeEl.textContent = livePartyStatus === 'before' ? '⏳ 파티중 활성화 (Before Party)' : '🔒 파티종결 (Closed)';
+badgeEl.style.color = livePartyStatus === 'before' ? '#0369a1' : '#9f1239';
 } else if (adminOverride) {
-if (!badgeEl.textContent || badgeEl.textContent.indexOf('파티종결') >= 0) {
-badgeEl.textContent = '👑 관리자 수정가능 (Admin)';
-badgeEl.style.color = '#b45309';
-}
-} else if (badgeEl.textContent.indexOf('파티종결') >= 0 || badgeEl.textContent.indexOf('관리자 수정가능') >= 0) {
+badgeEl.textContent = '🧪 관리자 테스트 강제활성 (Test Mode)';
+badgeEl.style.color = '#1d4ed8';
+} else if (badgeEl.textContent.indexOf('파티종결') >= 0 || badgeEl.textContent.indexOf('파티중 활성화') >= 0 || badgeEl.textContent.indexOf('강제활성') >= 0 || badgeEl.textContent.indexOf('관리자 수정가능') >= 0) {
 badgeEl.textContent = '';
 }
 }
@@ -6520,7 +6634,7 @@ el.style.color = isErr ? '#dc2626' : '#059669';
 }
 async function persistSinglePresenter(lineNo, presenterName) {
 if (isPresenterLocked()) {
-alert('🔒 파티가 종결되어 발표자 입력·수정이 비활성화되었습니다. (수정이 필요하면 [🔐 관리자 편집]을 열어 주세요.)\nThe party has ended. Presenter editing is disabled.');
+alert('파티중(Ongoing)일 때만 발표자 입력·수정이 가능합니다. (관리자 테스트 강제활성화 시 가능)\nPresenter editing is only active during Party Ongoing.');
 renderAllPresenterSelects();
 return;
 }
@@ -6562,7 +6676,7 @@ setPresenterRowStatus(cleanLine, '로컬 저장됨 (Offline)', true);
 }
 function onLyricPresenterSelectChange(sel) {
 if (isPresenterLocked()) {
-alert('🔒 파티가 종결되어 발표자 입력·수정이 비활성화되었습니다.\nThe party has ended. Presenter editing is disabled.');
+alert('파티중(Ongoing)일 때만 발표자 선택이 가능합니다.\nPresenter selection is only active during Party Ongoing.');
 renderAllPresenterSelects();
 return;
 }
@@ -6572,7 +6686,7 @@ persistSinglePresenter(lineNo, val);
 }
 function clearLyricPresenterBtn(btn) {
 if (isPresenterLocked()) {
-alert('🔒 파티가 종결되어 발표자 해제가 비활성화되었습니다.\nThe party has ended. Presenter editing is disabled.');
+alert('파티중(Ongoing)일 때만 발표자 해제가 가능합니다.\nClearing presenter is only active during Party Ongoing.');
 renderAllPresenterSelects();
 return;
 }
