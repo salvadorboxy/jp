@@ -1100,13 +1100,24 @@ style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background
 </div>
 <span id="admin-test-mode-badge" style="font-size:10.5px; font-weight:800; color:#475569;">대기 중 (파티일자·종결 잠금 강제해제 테스트)</span>
 </div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:#fffbeb; border:1px solid #fcd34d;">
-<span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준 (스피커 참여 · 서버연동):</span>
+<!-- Regular Member & Rising Star Speaker Thresholds (Right below Admin Test Mode, Server Synced) -->
+<div style="display:flex; flex-direction:column; gap:6px; margin-bottom:9px; padding:8px 10px; border-radius:8px; background:#fefce8; border:1.5px solid #fcd34d;">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<span style="font-size:11.5px; font-weight:800; color:#1e3a8a; min-width:190px;">🏅 레귤러멤버 기준 (스피커 · 서버연동):</span>
+<input type="number" id="live-promotion-days-input" min="1" max="365" value="30"
+style="width:64px; padding:4px 6px; border-radius:6px; border:1px solid #6366f1; font-size:12px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
+<span style="font-size:11px; color:#334155; font-weight:700;">회 이상 (모든 노래 적용)</span>
+<button type="button" onclick="saveAdminPromotionDays()"
+style="padding:4px 10px; border-radius:6px; border:none; background:#4f46e5; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">💾 저장·서버반영</button>
+</div>
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #fde68a;">
+<span style="font-size:11.5px; font-weight:800; color:#92400e; min-width:190px;">✨ 라이징 스타 기준 (스피커 · 서버연동):</span>
 <input type="number" id="admin-rising-threshold-input" min="1" max="365" value="2"
-style="width:64px; padding:4px 6px; border-radius:6px; border:1px solid #f59e0b; font-size:12px; font-weight:800; text-align:center; background:#ffffff;" />
+style="width:64px; padding:4px 6px; border-radius:6px; border:1px solid #f59e0b; font-size:12px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
 <span style="font-size:11px; color:#78350f; font-weight:700;">회 이상 (모든 노래 적용)</span>
 <button type="button" onclick="saveAdminRisingStarThreshold()"
-style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">💾 저장·서버반영</button>
+style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">💾 저장·서버반영</button>
+</div>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
 <div style="font-size:0.84em; font-weight:800; color:#0f172a;">
@@ -1180,16 +1191,6 @@ style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px 
 style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px solid #93c5fd; font-size:14px; background:#ffffff; -webkit-appearance:none;" />
 <button type="button" onclick="adminAddFixedMember()" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
 ＋ 고정멤버 추가 (Add)
-</button>
-</div>
-<!-- Auto-Promotion Threshold Speaker Count Setting (Admin, Server Synced) -->
-<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:#fefce8; border:1px solid #fde047;">
-<span style="font-size:11.5px; font-weight:800; color:#854d0e; white-space:nowrap;">🏅 정규멤버 기준 (스피커 참여 · 서버연동):</span>
-<input type="number" id="live-promotion-days-input" min="1" max="365" value="30"
-style="width:66px; padding:4px 8px; border-radius:8px; border:1px solid #eab308; font-size:13px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
-<span style="font-size:11.5px; font-weight:700; color:#713f12;">회 이상 (모든 노래 적용)</span>
-<button type="button" onclick="saveAdminPromotionDays()" style="background:#ca8a04; color:#fff; border:none; border-radius:8px; padding:5px 11px; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-💾 저장·서버반영
 </button>
 </div>
 <!-- Promote Non-Regular (Guest) Member to Regular (Fixed) Member -->
@@ -4595,8 +4596,8 @@ const LIVE_MEMBERS_META = [];
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "あのひに";
-const LIVE_ADMIN_PW_SALT = "sal_001_ntaxzevy";
-const LIVE_ADMIN_PW_HASH = "6f23468aa0e4903890a3f5b2e610018b91b0015adaa36b865f65a7abefad48c2";
+const LIVE_ADMIN_PW_SALT = "sal_001_1y65tosp";
+const LIVE_ADMIN_PW_HASH = "769c358bd2aeca8be50cd7214367ff4b9fbc1feedf5925caaf0bde76286be057";
 function _liveSha256Hex(str) {
 const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
 let msg;
